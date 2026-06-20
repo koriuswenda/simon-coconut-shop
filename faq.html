@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Kopi & Es Kelapa Papua</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        header {
+            background: #3b2618;
+            color: #fff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: orange;
+        }
+
+        .toggle-btn {
+            display: none;
+            width: 45px;
+            height: 45px;
+            background: #ffffff15;
+            border: 2px solid rgba(255, 255, 255, .2);
+            border-radius: 12px;
+            cursor: pointer;
+            padding: 10px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .toggle-btn span {
+            width: 22px;
+            height: 3px;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        .hero {
+            background: url('assets/img/banner.jpg') center;
+            background-size: cover;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, .6);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 70px 0;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            font-size: 35px;
+            color: #3b2618;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+        }
+
+        .faq-question {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #3b2618;
+        }
+
+        .faq-question:hover {
+            background: #fff4e8;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 25px;
+            line-height: 30px;
+            background: #fafafa;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .icon {
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .contact-box {
+            background: #fff;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            margin-top: 60px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: orange;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff7b00;
+        }
+
+        footer {
+            background: #3b2618;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+        }
+
+        @media(max-width:768px) {
+
+            .toggle-btn {
+                display: flex;
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #3b2618;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .menu li {
+                margin: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="assets/img/logo.png">
+                <span>Kopi Papua</span>
+            </div>
+
+            <button class="toggle-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tentang-kami.html">Tentang Kami</a></li>
+                <li><a href="menu.html">List Menu</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="layanan.html">Jam Layanan</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pertanyaan yang Sering Ditanyakan</h1>
+            <p>Temukan jawaban seputar Kopi & Es Kelapa Papua.</p>
+        </div>
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <div class="title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container">
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Bagaimana cara melakukan pemesanan?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Pilih menu yang diinginkan, buka halaman Order, isi formulir pemesanan, lalu kirim pesanan Anda.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Apakah melayani pengantaran?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ya, kami melayani pengantaran di wilayah Jayapura dan sekitarnya.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Jam operasional toko?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Senin-Jumat: 08.00-21.00 WIT.<br>
+                        Sabtu: 08.00-22.00 WIT.<br>
+                        Minggu: 09.00-20.00 WIT.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Metode pembayaran apa saja?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Kami menerima pembayaran Tunai, Transfer Bank, QRIS, dan E-Wallet.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Apakah bisa pesan untuk acara besar?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ya, kami menerima pesanan untuk rapat, seminar, ibadah, ulang tahun, dan berbagai acara lainnya.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Bagaimana jika pesanan salah?
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Silakan hubungi customer service kami melalui WhatsApp agar kami dapat membantu dengan cepat.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="contact-box">
+                <h2>Masih Ada Pertanyaan?</h2>
+                <p>Hubungi kami melalui WhatsApp untuk mendapatkan bantuan lebih lanjut.</p>
+
+                <a href="https://wa.me/6281234567890" class="btn">
+                    💬 Chat WhatsApp
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>Kopi & Es Kelapa Papua</h3>
+        <p>📍 Jayapura, Papua</p>
+        <p>📞 0812-xxxx-xxxx</p>
+        <p>@AgamuaCode © 2026 All Rights Reserved</p>
+    </footer>
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        const faqItems =
+            document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question')
+                .addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+        });
+
+        setInterval(function () {
+            document.title =
+                "❓ FAQ - Kopi & Es Kelapa Papua";
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>

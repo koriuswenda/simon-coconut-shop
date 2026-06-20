@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Kopi & Es Kelapa Papua</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            background: #3b2618;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: orange;
+        }
+
+        .toggle-btn {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            background: url('assets/img/banner.jpg') center;
+            background-size: cover;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        /* FILTER */
+        .filter {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .filter button {
+            padding: 10px 20px;
+            border: none;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #3b2618;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .filter button:hover {
+            background: orange;
+        }
+
+        /* CARD */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .btn {
+            background: orange;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff7b00;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #3b2618;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                background: #3b2618;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 220px;
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .toggle-btn {
+                display: block;
+                color: white;
+            }
+        }
+
+        /* TOGGLE BUTTON MODERN FINAL */
+.toggle-btn{
+    display:none;
+    width:45px;
+    height:45px;
+    background:#ffffff15;
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:12px;
+    cursor:pointer;
+    padding:10px;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    transition:all .3s ease;
+}
+
+.toggle-btn span{
+    width:22px;
+    height:3px;
+    background:#fff;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+/* hover */
+.toggle-btn:hover{
+    background:orange;
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(255,165,0,0.4);
+}
+
+/* animasi jadi X */
+.toggle-btn.open span:nth-child(1){
+    transform:rotate(45deg) translate(6px,6px);
+}
+
+.toggle-btn.open span:nth-child(2){
+    opacity:0;
+}
+
+.toggle-btn.open span:nth-child(3){
+    transform:rotate(-45deg) translate(5px,-5px);
+}
+
+@media(max-width:768px){
+
+    .toggle-btn{
+        display:flex;
+    }
+
+    .menu{
+        display:none;
+        position:absolute;
+        top:80px;
+        left:0;
+        width:100%;
+        background:#3b2618;
+        flex-direction:column;
+        text-align:center;
+        padding:20px 0;
+        border-radius:0 0 15px 15px;
+        box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .menu.active{
+        display:flex;
+    }
+
+    .menu li{
+        margin:10px 0;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="assets/img/logo.png" alt="Logo Kopi Papua" style="height:40px; width:auto;">
+        <span>Kopi Papua</span>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleMenu()" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tentang-kami.html">Tentang Kami</a></li>
+                <li><a href="menu.html">List Menu</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="layanan.html">Jam Layanan</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Menu Minuman</h1>
+            <p>Pilih Kopi & Es Kelapa Favorit Kamu</p>
+        </div>
+    </section>
+
+    <!-- FILTER -->
+    <div class="filter">
+        <button onclick="filterMenu('all')">Semua</button>
+        <button onclick="filterMenu('kopi')">Kopi</button>
+        <button onclick="filterMenu('es')">Es Kelapa</button>
+    </div>
+
+    <!-- MENU LIST -->
+    <section>
+        <div class="container">
+
+            <div class="grid">
+
+                <div class="card kopi">
+                    <img src="assets/img/kopi/kopi.png">
+                    <div class="card-body">
+                        <h3>Kopi Susu Papua</h3>
+                        <p class="price">Rp20.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+                <div class="card es">
+                    <img src="assets/img/eskelapa/kelapa.png">
+                    <div class="card-body">
+                        <h3>Es Kelapa Original</h3>
+                        <p class="price">Rp15.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+                <div class="card kopi">
+                    <img src="assets/img/kopi/kopi.png">
+                    <div class="card-body">
+                        <h3>Cappuccino Papua</h3>
+                        <p class="price">Rp25.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+                <div class="card es">
+                    <img src="assets/img/eskelapa/kelapa.png">
+                    <div class="card-body">
+                        <h3>Es Kelapa Gula Merah</h3>
+                        <p class="price">Rp18.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+                <div class="card kopi">
+                    <img src="assets/img/kopi/kopi.png">
+                    <div class="card-body">
+                        <h3>Americano Papua</h3>
+                        <p class="price">Rp22.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+                <div class="card es">
+                    <img src="assets/img/eskelapa/kelapa.png">
+                    <div class="card-body">
+                        <h3>Es Kelapa Susu</h3>
+                        <p class="price">Rp20.000</p>
+                        <a href="order.html" class="btn">Order</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h3>Kopi & Es Kelapa Papua</h3>
+        <p>📍 Jayapura, Papua</p>
+        <p>📞 0812-xxxx-xxxx</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        function filterMenu(category) {
+            let cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = "block";
+                } else {
+                    if (card.classList.contains(category)) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                }
+            });
+        }
+
+                function toggleMenu(){
+                    document.getElementById("menu").classList.toggle("active");
+                document.querySelector(".toggle-btn").classList.toggle("open");
+}
+
+    </script>
+
+</body>
+
+</html>

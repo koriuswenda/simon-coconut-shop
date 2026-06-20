@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - Kopi & Es Kelapa Papua</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            background: #3b2618;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 40px;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: orange;
+        }
+
+        .toggle-btn {
+            display: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            background: url('assets/img/banner.jpg') center;
+            background-size: cover;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, .6);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+        }
+
+        /* ORDER */
+        section {
+            padding: 60px 0;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            color: #3b2618;
+            font-size: 35px;
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .form-card,
+        .summary-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .btn {
+            background: orange;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #ff7b00;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .total {
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: #ffc107;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        footer {
+            background: #3b2618;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media(max-width:900px) {
+
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                background: #3b2618;
+                width: 100%;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                padding: 20px;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .toggle-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+
+
+        /* TOGGLE BUTTON MODERN FINAL */
+.toggle-btn{
+    display:none;
+    width:45px;
+    height:45px;
+    background:#ffffff15;
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:12px;
+    cursor:pointer;
+    padding:10px;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    transition:all .3s ease;
+}
+
+.toggle-btn span{
+    width:22px;
+    height:3px;
+    background:#fff;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+/* hover */
+.toggle-btn:hover{
+    background:orange;
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(255,165,0,0.4);
+}
+
+/* animasi jadi X */
+.toggle-btn.open span:nth-child(1){
+    transform:rotate(45deg) translate(6px,6px);
+}
+
+.toggle-btn.open span:nth-child(2){
+    opacity:0;
+}
+
+.toggle-btn.open span:nth-child(3){
+    transform:rotate(-45deg) translate(5px,-5px);
+}
+
+@media(max-width:768px){
+
+    .toggle-btn{
+        display:flex;
+    }
+
+    .menu{
+        display:none;
+        position:absolute;
+        top:80px;
+        left:0;
+        width:100%;
+        background:#3b2618;
+        flex-direction:column;
+        text-align:center;
+        padding:20px 0;
+        border-radius:0 0 15px 15px;
+        box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .menu.active{
+        display:flex;
+    }
+
+    .menu li{
+        margin:10px 0;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="assets/img/logo.png">
+                <span>Kopi Papua</span>
+            </div>
+
+<button class="toggle-btn" onclick="toggleMenu()" aria-label="Buka Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tentang-kami.html">Tentang Kami</a></li>
+                <li><a href="menu.html">List Menu</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="layanan.html">Jam Layanan</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Form Pemesanan</h1>
+            <p>Pesan Kopi & Es Kelapa Favorit Anda</p>
+        </div>
+    </section>
+
+    <section>
+
+        <div class="container">
+
+            <div class="title">
+                <h2>Order Online</h2>
+            </div>
+
+            <div class="order-grid">
+
+                <div class="form-card">
+
+                    <div class="form-group">
+                        <label>Nama Pemesan</label>
+                        <input type="text" id="nama">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat Pengantaran</label>
+                        <textarea rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih Menu</label>
+
+                        <select id="menuSelect" onchange="hitungTotal()">
+                            <option value="20000">Kopi Susu Papua - Rp20.000</option>
+                            <option value="25000">Cappuccino Papua - Rp25.000</option>
+                            <option value="15000">Es Kelapa Original - Rp15.000</option>
+                            <option value="18000">Es Kelapa Gula Merah - Rp18.000</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah Pesanan</label>
+                        <input type="number" id="jumlah" value="1" min="1" onchange="hitungTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Metode Pembayaran</label>
+
+                        <select>
+                            <option>Transfer Bank</option>
+                            <option>QRIS</option>
+                            <option>Cash</option>
+                            <option>E-Wallet</option>
+                        </select>
+
+                    </div>
+
+                    <button class="btn" onclick="pesan()">
+                        Pesan Sekarang
+                    </button>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>Ringkasan Pesanan</h3>
+                    <br>
+
+                    <div class="summary-item">
+                        <span>Harga</span>
+                        <span id="harga">Rp20.000</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Jumlah</span>
+                        <span id="jumlahText">1</span>
+                    </div>
+
+                    <hr><br>
+
+                    <div class="summary-item total">
+                        <span>Total</span>
+                        <span id="total">Rp20.000</span>
+                    </div>
+
+                    <div class="status">
+                        <h4>Status Pesanan</h4>
+                        <br>
+
+                        <div class="badge" id="status">
+                            Menunggu Pesanan
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>Kopi & Es Kelapa Papua</h3>
+        <p>📍 Jayapura, Papua</p>
+        <p>📞 0812-xxxx-xxxx</p>
+        <p>@AgamuaCode © 2026 All Rights Reserved</p>
+    </footer>
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById('menu').classList.toggle('active');
+        }
+
+        function rupiah(number) {
+            return 'Rp' + number.toLocaleString('id-ID');
+        }
+
+        function hitungTotal() {
+
+            let harga =
+                parseInt(document.getElementById('menuSelect').value);
+
+            let jumlah =
+                parseInt(document.getElementById('jumlah').value);
+
+            let total =
+                harga * jumlah;
+
+            document.getElementById('harga').innerHTML =
+                rupiah(harga);
+
+            document.getElementById('jumlahText').innerHTML =
+                jumlah;
+
+            document.getElementById('total').innerHTML =
+                rupiah(total);
+        }
+
+        function pesan() {
+
+            document.getElementById('status').innerHTML =
+                'Pesanan Diproses';
+
+            setTimeout(function () {
+
+                document.getElementById('status').innerHTML =
+                    'Pesanan Sedang Diantar';
+
+            }, 3000);
+
+            setTimeout(function () {
+
+                document.getElementById('status').innerHTML =
+                    'Pesanan Selesai';
+
+            }, 6000);
+
+            alert('Terima kasih, pesanan berhasil dibuat.');
+        }
+
+        hitungTotal();
+
+
+        function toggleMenu(){
+            document.getElementById("menu").classList.toggle("active");
+        document.querySelector(".toggle-btn").classList.toggle("open");
+}
+</script>
+
+</body>
+
+</html>
