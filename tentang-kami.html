@@ -255,6 +255,111 @@
         margin:10px 0;
     }
 }
+
+/* ==================== KARYAWAN ==================== */
+
+.karyawan-section{
+    background:#f8f9fa;
+    padding:80px 0;
+}
+
+.grid-karyawan{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card-karyawan{
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    transition:0.4s;
+    text-align:center;
+    position:relative;
+}
+
+.card-karyawan:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+}
+
+/* dekorasi atas */
+.card-karyawan::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:8px;
+    background:linear-gradient(
+        90deg,
+        #ffcc00,
+        #ff9800,
+        #ffd700
+    );
+}
+
+/* FOTO */
+.foto-karyawan{
+    background:#f5f5f5;
+    padding:20px;
+}
+
+.foto-karyawan img{
+    width:100%;
+    height:320px;
+
+    /* supaya foto tidak terpotong */
+    object-fit:contain;
+
+    border-radius:20px;
+    background:#fff;
+    transition:0.4s;
+}
+
+.card-karyawan:hover .foto-karyawan img{
+    transform:scale(1.03);
+}
+
+/* ISI CARD */
+.card-body-karyawan{
+    padding:25px;
+}
+
+.card-body-karyawan h3{
+    font-size:25px;
+    color:#3b2618;
+    margin-bottom:10px;
+}
+
+.jabatan{
+    display:inline-block;
+    background:orange;
+    color:#fff;
+    padding:8px 20px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.card-body-karyawan p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .foto-karyawan img{
+        height:260px;
+    }
+
+    .card-body-karyawan h3{
+        font-size:22px;
+    }
+}
     </style>
 
 </head>
@@ -350,41 +455,64 @@
         </div>
     </section>
 
-    <!-- KARYAWAN -->
-    <section>
-        <div class="container">
-            <div class="title">
-                <h2>Tim Kami</h2>
-            </div>
+<!-- ==================== TIM KARYAWAN ==================== -->
+<section class="karyawan-section">
+    <div class="container">
 
-            <div class="grid">
-
-                <div class="card">
-                    <img src="assets/img/karyawan1.jpg">
-                    <div class="card-body">
-                        <h3>Andi Papua</h3>
-                        <p>Barista</p>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <img src="assets/img/karyawan2.jpg">
-                    <div class="card-body">
-                        <h3>Meli Wenda</h3>
-                        <p>Kasir</p>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <img src="assets/img/karyawan3.jpg">
-                    <div class="card-body">
-                        <h3>Jhon K.</h3>
-                        <p>Pengantaran</p>
-                    </div>
-                </div>
-
-            </div>
+        <div class="title">
+            <h2>Tim Kami</h2>
+            <p>Tim terbaik yang siap melayani Anda dengan ramah dan profesional.</p>
         </div>
+
+        <div class="grid-karyawan">
+        
+            <div class="card-karyawan">
+                <div class="foto-karyawan">
+                    <img src="assets/img/karyawan/karyawan1.jpg" alt="Andi Papua">
+                </div>
+                <div class="card-body-karyawan">
+                    <h3>Andi Papua</h3>
+                    <span class="jabatan">Barista</span>
+                    
+                    <p>
+                        Ahli meracik kopi Papua dengan cita rasa khas dan aroma yang nikmat.
+                    </p>
+                    </div>
+            </div>
+
+            <div class="card-karyawan">
+                <div class="foto-karyawan">
+                    <img src="assets/img/karyawan/karyawan2.jpg" alt="Meli Wenda">
+                </div>
+            
+                <div class="card-body-karyawan">
+                    <h3>Meli Wenda</h3>
+                    <span class="jabatan">Kasir</span>
+                    
+                    <p>
+                        Siap membantu pelanggan dalam proses pemesanan dan pembayaran.
+                    </p>
+                    </div>
+                    </div>
+
+            <div class="card-karyawan">
+                <div class="foto-karyawan">
+                    <img src="assets/img/karyawan/karyawan3.jpg" alt="Jhon K">
+                </div>
+            
+                <div class="card-body-karyawan">
+                    <h3>Jhon K.</h3>
+                    <span class="jabatan">Pengantaran</span>
+                    
+                    <p>
+                        Mengantarkan pesanan dengan cepat dan aman sampai ke pelanggan.
+                    </p>
+                    </div>
+                    </div>
+
+        </div>
+
+    </div>
     </section>
 
     <!-- VISI MISI -->
